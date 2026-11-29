@@ -12,7 +12,7 @@ WebDAV Knowledge MCP 通过 MCP 提供 WebDAV 文档的只读访问和带证据�
 - [x] 在 GitHub Actions 验收 Linux、Windows、Python 分发与 Docker。
 - [x] 复核发布工件的代码来源、内容、许可和校验值。
 - [x] 发布公开源码及 GitHub Release，校验附件与 CI 工件一致。
-- [ ] 在正式 PyPI 账户的「自动发布」页保存 Pending Trusted Publisher。上传后从正式索引验收干净安装和 MCP 工具发现。
+- [x] 通过 Trusted Publishing 发布到正式 PyPI，核对两个分发包的 SHA-256，并从正式索引验收干净安装和 14 个 MCP 工具发现。[PyPI 1.0.0](https://pypi.org/project/webdav-knowledge-mcp/1.0.0/)
 
 [实际验收结果](installation.md#100-首发验收)
 

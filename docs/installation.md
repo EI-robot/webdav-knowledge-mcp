@@ -4,7 +4,7 @@
 
 需要 Python 3.10 或更高版本。在源码目录之外新建虚拟环境。以下命令适用于 Windows PowerShell。
 
-在 PyPI 首发完成前，可以从 [GitHub Release](https://github.com/EI-robot/webdav-knowledge-mcp/releases/tag/v1.0.0) 下载 wheel，核对 SHA-256 后用 `python -m pip install <下载的 wheel 路径>` 安装。
+也可以从 [GitHub Release](https://github.com/EI-robot/webdav-knowledge-mcp/releases/tag/v1.0.0) 下载 wheel，核对 SHA-256 后用 `python -m pip install <下载的 wheel 路径>` 安装。
 
 ```powershell
 python -m venv .venv
@@ -23,7 +23,7 @@ macOS 和 Linux 使用 `.venv/bin/python` 与 `.venv/bin/webdav-knowledge-smoke`
 | Python 分发 | 构建 wheel 和 sdist，执行 Twine 严格检查、SHA-256 核对及独立虚拟环境安装 | 通过。安装后的 MCP 发现 14 个工具 |
 | Docker | 构建镜像，检查非 root 运行、空运行数据目录和安装依赖 | 通过 |
 | 公开工件审查 | 核对代码来源、Apache-2.0、NOTICE、第三方许可与随包文件 | 通过下述核对 |
-| 正式 PyPI 安装 | 核对公开工件哈希，验证干净环境安装、命令入口和 MCP 工具发现 | 待完成 PyPI 发布授权 |
+| 正式 PyPI 安装 | 核对公开工件哈希，验证干净环境安装、命令入口和 MCP 工具发现 | 通过。Windows Python 3.13.13，发现 14 个工具 |
 
 首次公开源码提交为 `e5a1a1c98f4c970ea69f0a5e3e4d7d11b8b13371`。CI 的四个作业已通过，工件来自同一次运行。
 [GitHub Actions 运行 46263965362](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46263965362)
@@ -41,8 +41,10 @@ wheel 和 sdist 均含 Apache-2.0 `LICENSE` 与 `NOTICE`，依赖由 pip 分开�
 
 在仓库外的全新 Windows Python 3.13 虚拟环境安装 CI wheel。`pip check`、安装版本和模块路径检查通过。运行 `webdav-knowledge-smoke --registration-only` 完成 MCP 握手和 14 个工具的发现。
 
-正式 PyPI 首发通过了标签和工件来源校验。上传作业在交换 OIDC 凭据时返回 `invalid-publisher`。正式索引的版本接口返回 404，从独立 Python 3.13 虚拟环境执行版本固定的 pip 安装时，索引没有返回可用分发。待账户级 Pending Trusted Publisher 匹配后重新发布并验收。[PyPI 首发运行 46264303289](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46264303289) · [PyPI 新项目授权说明](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+前两次上传在交换 OIDC 凭据时返回 `invalid-publisher`，当时正式索引的 `1.0.0` 接口返回 404。确认账户的待定发布者列表为空后，维护者保存了新项目的 GitHub 待定发布者。第 3 次运行复用同一标签和 CI 工件，发布成功。[第 2 次上传日志](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46264303289/job/141355064170) · [成功的上传作业](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46264303289/job/141361693803)
 
-第 2 次尝试复用了同一个发布标签和 CI 工件，上传时仍收到 `invalid-publisher`。此时正式索引的 `1.0.0` 接口仍返回 404。查看已登录 PyPI 账户的「自动发布」页，待定发布者列表为空。需在此处保存新项目的 GitHub 待定发布者。[第 2 次上传日志](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46264303289/job/141355064170)
+2026-11-29 从正式 PyPI 读取 `1.0.0` 的两个分发文件，公开 SHA-256 均与上表的 CI 结果一致。包元数据报告 `Apache-2.0`。[PyPI 1.0.0](https://pypi.org/project/webdav-knowledge-mcp/1.0.0/)
+
+在仓库外新建 Windows Python 3.13.13 虚拟环境，安装前只有 pip。通过 `https://pypi.org/simple` 安装 `webdav-knowledge-mcp==1.0.0`。pip 报告确认实际使用了 `files.pythonhosted.org` 的 wheel，下载 SHA-256 与 CI 一致。`pip check`、版本、虚拟环境内模块路径和命令入口检查均通过。`webdav-knowledge-smoke --registration-only` 完成 stdio 握手并发现全部 14 个 MCP 工具。该检查仅做工具发现，无需提供 WebDAV 凭据。
 
 [发布流程](release.md) · [项目路线图](ROADMAP.md)
