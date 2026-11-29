@@ -43,4 +43,6 @@ wheel 和 sdist 均含 Apache-2.0 `LICENSE` 与 `NOTICE`，依赖由 pip 分开�
 
 正式 PyPI 首发通过了标签和工件来源校验。上传作业在交换 OIDC 凭据时返回 `invalid-publisher`。正式索引的版本接口返回 404，从独立 Python 3.13 虚拟环境执行版本固定的 pip 安装时，索引没有返回可用分发。待账户级 Pending Trusted Publisher 匹配后重新发布并验收。[PyPI 首发运行 46264303289](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46264303289) · [PyPI 新项目授权说明](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
 
+第 2 次尝试复用了同一个发布标签和 CI 工件，上传时仍收到 `invalid-publisher`。此时正式索引的 `1.0.0` 接口仍返回 404。查看已登录 PyPI 账户的「自动发布」页，待定发布者列表为空。需在此处保存新项目的 GitHub 待定发布者。[第 2 次上传日志](https://github.com/EI-robot/webdav-knowledge-mcp/actions/runs/46264303289/job/141355064170)
+
 [发布流程](release.md) · [项目路线图](ROADMAP.md)

@@ -12,7 +12,7 @@ WebDAV Knowledge MCP 通过 MCP 提供 WebDAV 文档的只读访问和带证据�
 - [x] 在 GitHub Actions 验收 Linux、Windows、Python 分发与 Docker。
 - [x] 复核发布工件的代码来源、内容、许可和校验值。
 - [x] 发布公开源码及 GitHub Release，校验附件与 CI 工件一致。
-- [ ] 完成正式 PyPI 的 Pending Trusted Publisher 授权，上传分发包，再从该索引验收干净安装和 MCP 工具发现。
+- [ ] 在正式 PyPI 账户的「自动发布」页保存 Pending Trusted Publisher。上传后从正式索引验收干净安装和 MCP 工具发现。
 
 [实际验收结果](installation.md#100-首发验收)
 
