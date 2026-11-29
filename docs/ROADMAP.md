@@ -9,8 +9,10 @@ WebDAV Knowledge MCP 通过 MCP 提供 WebDAV 文档的只读访问和带证据�
 - [x] 通过 SQLite 增量索引文档，由目录状态与内容标记决定复用、更新或清理。
 - [x] 可选的本机 Embedding 与语义检索。RAG 工具核对摘录及位置，证据不足时返回相应状态。
 - [x] 采用独立的 `webdav-knowledge-mcp` 名称，更新打包入口、安装示例和 README。
-- [ ] 在 GitHub Actions 验收 Linux、Windows、Python 分发与 Docker。
-- [ ] 复核发布工件及许可，从 PyPI 上传后进行干净安装和 MCP 工具发现验收。
+- [x] 在 GitHub Actions 验收 Linux、Windows、Python 分发与 Docker。
+- [x] 复核发布工件的代码来源、内容、许可和校验值。
+- [x] 发布公开源码及 GitHub Release，校验附件与 CI 工件一致。
+- [ ] 完成正式 PyPI 的 Pending Trusted Publisher 授权，上传分发包，再从该索引验收干净安装和 MCP 工具发现。
 
 [实际验收结果](installation.md#100-首发验收)
 
