@@ -1,0 +1,22 @@
+WebDAV Knowledge MCP
+Copyright 2026 Neville
+
+Licensed under the Apache License, Version 2.0.
+This project is an independent integration and is not affiliated with,
+sponsored by, or endorsed by Nutstore. Nutstore and 坚果云 are trademarks
+of their owner and are used here only to identify the compatible service.
+
+The following packages are separate dependencies and are not relicensed
+under Apache-2.0:
+
+- mcp, MIT License
+- webdavclient3, MIT License
+- python-dotenv, BSD-3-Clause License
+- pydantic, MIT License
+- markdown-it-py and mdit-py-plugins, MIT License
+- pypdf, BSD-3-Clause License
+- FastEmbed (optional), Apache License 2.0
+
+The public BAAI/bge-small-zh-v1.5 model and the Qdrant ONNX conversion
+are identified by their publishers as MIT licensed. Model weights are
+obtained separately during model preparation. See docs/open_source.md.

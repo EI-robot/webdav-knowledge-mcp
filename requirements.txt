@@ -1,0 +1,8 @@
+# Runtime dependencies; keep consistent with pyproject.toml.
+mcp>=1.12,<2
+webdavclient3>=3.14,<4
+python-dotenv>=1,<2
+pydantic>=2.8,<3
+markdown-it-py>=3,<5
+mdit-py-plugins>=0.4,<1
+pypdf>=7.2,<8

@@ -1,0 +1,8 @@
+**
+!pyproject.toml
+!README.pypi.md
+!LICENSE
+!NOTICE
+!src/
+!src/webdav_knowledge_mcp/
+!src/webdav_knowledge_mcp/*.py

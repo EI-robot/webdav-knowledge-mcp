@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webdav-knowledge-mcp"
+version = "1.0.0"
+description = "Read-only search and source-grounded answers for WebDAV knowledge bases"
+readme = "README.pypi.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Neville"}]
+keywords = ["mcp", "webdav", "document-search", "rag"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "mcp>=1.12,<2", "webdavclient3>=3.14,<4", "python-dotenv>=1,<2", "pydantic>=2.8,<3",
+    "markdown-it-py>=3,<5", "mdit-py-plugins>=0.4,<1", "pypdf>=7.2,<8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+semantic = ["fastembed>=0.9.1,<0.10"]
+
+[project.urls]
+Repository = "https://github.com/EI-robot/webdav-knowledge-mcp"
+Issues = "https://github.com/EI-robot/webdav-knowledge-mcp/issues"
+
+[project.scripts]
+webdav-knowledge-mcp = "webdav_knowledge_mcp.server:main"
+webdav-knowledge-check = "webdav_knowledge_mcp.webdav:main"
+webdav-knowledge-smoke = "webdav_knowledge_mcp.smoke:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

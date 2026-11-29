@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore: ['docs/**']
+  pull_request:
+    paths-ignore: ['docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.10'
+            extras: dev
+          - os: windows-2025
+            python: '3.13'
+            extras: dev,semantic
+    env:
+      HF_HUB_OFFLINE: '1'
+      NUTSTORE_URL: http://127.0.0.1:9/dav/
+      NUTSTORE_USERNAME: fixture
+      NUTSTORE_PASSWORD: fixture
+      NO_PROXY: 127.0.0.1,localhost
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies
+        run: python -m pip install ".[${{ matrix.extras }}]"
+      - name: Test on Linux with loopback networking only
+        if: runner.os == 'Linux'
+        env:
+          NUTSTORE_ENV_FILE: ${{ runner.temp }}/missing-nutstore.env
+          NUTSTORE_INDEX_DIR: ${{ runner.temp }}/nutstore-index
+        run: |
+          sudo -E unshare --net bash -euc '
+            ip link set lo up
+            exec runuser -u "$1" --preserve-environment -- "$2" -m pytest -q
+          ' _ "$(id -un)" "$(command -v python)"
+      - name: Test on Windows with local fixtures
+        if: runner.os == 'Windows'
+        env:
+          NUTSTORE_ENV_FILE: ${{ runner.temp }}/missing-nutstore.env
+          NUTSTORE_INDEX_DIR: ${{ runner.temp }}/nutstore-index
+        run: python -m pytest -q
+
+  distributions:
+    name: Build and verify Python distributions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*.whl dist/*.tar.gz
+          python scripts/verify_dists.py
+      - name: Verify wheel installation outside the checkout
+        run: |
+          python -m venv "$RUNNER_TEMP/webdav-wheel"
+          python="$RUNNER_TEMP/webdav-wheel/bin/python"
+          "$python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$python" -m pip check
+          "$python" -I -c 'import pathlib, sys; import webdav_knowledge_mcp; assert pathlib.Path(webdav_knowledge_mcp.__file__).is_relative_to(sys.prefix)'
+          test -x "$RUNNER_TEMP/webdav-wheel/bin/webdav-knowledge-mcp"
+          "$RUNNER_TEMP/webdav-wheel/bin/webdav-knowledge-smoke" --registration-only
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  docker:
+    name: Build and check Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Linux image
+        run: docker build --tag webdav-knowledge-mcp:ci .
+      - name: Verify installed image without networking
+        run: |
+          test "$(docker image inspect -f '{{json .Config.Entrypoint}}' webdav-knowledge-mcp:ci)" = '["webdav-knowledge-mcp"]'
+          docker run --rm --network none --entrypoint sh webdav-knowledge-mcp:ci -ec '
+            test "$(id -u)" = 10001
+            test ! -e /run/secrets/nutstore.env
+            test -z "$(ls -A "$NUTSTORE_INDEX_DIR")"
+            test -z "$(ls -A "$NUTSTORE_EMBEDDING_CACHE")"
+            python -m pip check
+            python -c "from fastembed import TextEmbedding; import webdav_knowledge_mcp.server"
+          '

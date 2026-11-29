@@ -1,0 +1,27 @@
+{
+  "corpus": {
+    "actuator.md": "电机输出达到执行器上限后，积分项还在继续累积。解除饱和时，这会造成很大的过冲和长时间恢复。积分饱和可用条件积分或反算（anti-windup）处理。",
+    "impedance.md": "阻抗控制规定机器人与环境之间的力和位移关系。用虚拟质量、阻尼、弹簧建立柔顺行为。降低虚拟刚度可以在装配时减轻碰撞力。",
+    "joint-limits.md": "轨迹规划需要检查关节限位和速度边界。接近机械行程时逐步降低速度，使用软限位和制动裕量保护关节。限位约束应独立于末端位置误差。",
+    "mpc.md": "模型预测控制 MPC 用动态模型预测未来几个采样周期，求解带约束的有限时域优化。每次只执行第一步输入，然后更新状态并重新求解。",
+    "mujoco-contact.md": "MuJoCo 的接触参数 solref 和 solimp 会影响约束的弹性和阻尼。仿真步长过大时，接触可能出现不稳定或穿透，建议检查积分器、步长及接触参数。",
+    "slip.md": "夹持期间，物体相对指尖的切向移动意味着可能滑移。可以利用触觉阵列估计切向力、法向力和高频振动。一旦检测到滑移，增大夹紧力或重新抓取。",
+    "sim-transfer.md": "Sim-to-Real 可通过域随机化缩小仿真到真实系统的差距。训练时在可解释的范围内采样摩擦、质量、执行器延迟和传感器噪声，随后在真实硬件上评估。",
+    "force-policy-lab.md": "实验室台架记录：正常操作的指尖接触力上限暂定 12 N，仅适用于泡沫治具。更新日期 2026-10-01，尚未批准用于真实作业。",
+    "force-policy-hardware.md": "真机安全规范：指尖接触力上限为 8 N，超过即停止动作。本规则适用于硬件操作。台架实验数值不能替代真机规范。"
+  },
+  "questions": [
+    {"id":"q01","type":"术语","query":"积分饱和","relevant":["actuator.md"]},
+    {"id":"q02","type":"术语","query":"关节限位","relevant":["joint-limits.md"]},
+    {"id":"q03","type":"同义改写","query":"机械臂碰到物体怎样像弹簧一样缓冲？","relevant":["impedance.md"]},
+    {"id":"q04","type":"同义改写","query":"手里的东西开始往下溜，能通过手指感知并补救吗？","relevant":["slip.md"]},
+    {"id":"q05","type":"同义改写","query":"每拍把未来动作算一遍，再执行当前那一步是哪种方法？","relevant":["mpc.md"]},
+    {"id":"q06","type":"同义改写","query":"如何给虚拟训练添加不同物理条件，使策略在真实机器人上也能工作？","relevant":["sim-transfer.md"]},
+    {"id":"q07","type":"术语与问句","query":"MuJoCo 中碰撞物体互相穿过去，应该检查哪些设置？","relevant":["mujoco-contact.md"]},
+    {"id":"q08","type":"跨句改写","query":"电机已满输出，为什么退出这个状态时还会冲得太远？","relevant":["actuator.md"]},
+    {"id":"q09","type":"多来源","query":"指尖接触力上限","relevant":["force-policy-hardware.md","force-policy-lab.md"]},
+    {"id":"q10","type":"多来源","query":"试验台和真实设备的抓握压力限制是不是相同？","relevant":["force-policy-hardware.md","force-policy-lab.md"]},
+    {"id":"q11","type":"无证据","query":"如何更改火车票的出发日期？","relevant":[]},
+    {"id":"q12","type":"无证据","query":"这台机器人的电池型号和容量是多少？","relevant":[]}
+  ]
+}

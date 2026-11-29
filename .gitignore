@@ -1,0 +1,14 @@
+.venv/
+.cursor/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.nutstore-index/
+index-v1-*.sqlite3*
+.nutstore-embedding/

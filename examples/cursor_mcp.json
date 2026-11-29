@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nutstore": {
+      "command": "C:\\path\\to\\webdav-knowledge-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "webdav_knowledge_mcp.server"],
+      "env": {
+        "NUTSTORE_ENV_FILE": "C:\\path\\to\\webdav-knowledge-mcp\\.env"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include docs/architecture.md docs/open_source.md docs/usage.md
+include examples/cursor_mcp.json
+global-exclude .env .env.* *.sqlite *.sqlite3 *.sqlite3-* *.onnx *.py[cod]
